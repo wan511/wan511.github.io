@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wan511 - AI Agent 开发者</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .profile-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: #fff;
+            font-weight: bold;
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .bio {
+            color: #555;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        .skill-tag {
+            background: #f0f2ff;
+            color: #667eea;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .social-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 20px;
+            border: 1px solid #667eea;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            background: #667eea;
+            color: #fff;
+        }
+        .section-title {
+            color: #fff;
+            font-size: 24px;
+            margin: 40px 0 20px;
+            text-align: center;
+        }
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .project-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+        }
+        .project-card:nth-child(1) .project-icon { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .project-card:nth-child(2) .project-icon { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .project-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        .project-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .tech-tag {
+            background: #f5f5f5;
+            color: #777;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+        }
+        .project-links {
+            display: flex;
+            gap: 12px;
+        }
+        .project-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .project-links a:hover {
+            background: #667eea;
+            color: #fff;
+            border-color: #667eea;
+        }
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        @media (max-width: 600px) {
+            .profile-card { padding: 30px 20px; }
+            .projects { grid-template-columns: 1fr; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <div class="avatar">W</div>
+            <h1>wan511</h1>
+            <p class="subtitle">AI Agent 开发者 / 全栈工程师</p>
+            <p class="bio">
+                专注于大语言模型应用开发与智能体系统设计，热衷于将前沿 AI 技术落地为可用的产品。
+                熟悉 LangGraph 多智能体编排、Hybrid RAG 检索增强、MCP 工具生态，
+                具备从需求分析到生产部署的全链路开发能力。
+            </p>
+            <div class="skills">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">LangGraph</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">RAG</span>
+                <span class="skill-tag">MCP</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">SQLite</span>
+                <span class="skill-tag">Redis</span>
+            </div>
+            <div class="social-links">
+                <a href="https://github.com/wan511" target="_blank">GitHub</a>
+                <a href="mailto:13369227232@163.com">Email</a>
+            </div>
+        </div>
+
+        <h2 class="section-title">精选项目</h2>
+        <div class="projects">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">✈️</div>
+                    <div class="project-title">AI 城市旅游助手</div>
+                </div>
+                <p class="project-desc">
+                    基于 LangGraph 的多智能体协作旅行规划平台。通过 6 个职责明确的智能体协作生成可执行的每日行程，
+                    支持聊天式自然语言修改、地图导航联动、行程保存与分享、MiniMax 多模态语音播报与视觉封面生成。
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">LangGraph</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">MCP</span>
+                    <span class="tech-tag">SQLite</span>
+                    <span class="tech-tag">高德地图API</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/wan511/ai-travel-assistant" target="_blank">源码</a>
+                    <a href="https://wan511.github.io/ai-travel-assistant" target="_blank">在线演示</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🛒</div>
+                    <div class="project-title">跨境电商售后 Agent</div>
+                </div>
+                <p class="project-desc">
+                    面向跨境电商的受控售后 Agent 系统，支持中/英/阿三语。采用 Hybrid RAG（BM25 + 本地向量 + RRF）检索架构，
+                    规则优先状态机 + 可选 Kimi 意图分类器，Docker Compose 一键部署，含完整测试套件与监控。
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Hybrid RAG</span>
+                    <span class="tech-tag">BM25 + RRF</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/wan511/cross-border-after-sales-agent" target="_blank">源码</a>
+                    <a href="https://wan511.github.io/cross-border-after-sales-agent" target="_blank">在线演示</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 wan511. Built with GitHub Pages.</p>
+        </div>
+    </div>
+</body>
+</html>
